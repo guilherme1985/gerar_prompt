@@ -1,0 +1,147 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+<div class="container">
+  <header>
+    <div class="eyebrow">técnica gauntlet loop</div>
+    <h1>gerar <span>prompt</span></h1>
+    <p class="sub">
+      Informe as camadas do seu projeto e gere um prompt no estilo GAUNTLET LOOP —
+      com orquestrador, subagentes, uso do <code>/loop</code> e um subagente crítico
+      que só aprova quando impressionado. Opcionalmente, refine ou avalie o resultado com uma LLM.
+    </p>
+  </header>
+
+  <!-- CAMADAS -->
+  <section class="card">
+    <h2>camadas do prompt</h2>
+
+    <div class="field">
+      <span class="hint">presets</span>
+      <div class="preset-row" id="presetsRow"></div>
+    </div>
+
+    <div class="field">
+      <label for="objetivo">objetivo / tipo de projeto</label>
+      <textarea id="objetivo" placeholder="ex.: um jogo de tiro em primeira pessoa no nível dos Call of Duty mais recentes"></textarea>
+    </div>
+
+    <div class="field">
+      <label for="qualidade">referência de qualidade</label>
+      <input type="text" id="qualidade" placeholder="ex.: qualidade AAA / o jogo Call of Duty original">
+      <span class="hint">Usada para comparação lado a lado pelo subagente crítico.</span>
+    </div>
+
+    <div class="grid2">
+      <div class="field">
+        <label for="tecnologia">tecnologia / stack alvo</label>
+        <input type="text" id="tecnologia" placeholder="ex.: ThreeJS">
+      </div>
+      <div class="field">
+        <label for="validacao">critério de validação</label>
+        <input type="text" id="validacao" placeholder="ex.: comparar texturas e física com o original">
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="subagentes">estratégia de subagentes</label>
+      <textarea id="subagentes" placeholder="ex.: um subagente para texturas, um para física, um para áudio..."></textarea>
+    </div>
+
+    <div class="field">
+      <label for="extras">instruções extras</label>
+      <textarea id="extras" placeholder="ex.: use o ultracode; priorize desempenho em 60fps"></textarea>
+    </div>
+
+    <div class="grid2">
+      <div class="field">
+        <label class="toggle">
+          <input type="checkbox" id="usarLoop" checked>
+          <span>usar o comando <code>/loop</code> até ficar perfeito</span>
+        </label>
+      </div>
+      <div class="field">
+        <label for="maxLoops">máximo de loops por item</label>
+        <input type="number" id="maxLoops" min="0" placeholder="ex.: 3">
+        <span class="hint">0 ou vazio = sem limite.</span>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" id="btnGerar">gerar prompt</button>
+      <button class="btn" id="btnLimparForm">limpar formulário</button>
+    </div>
+  </section>
+
+  <!-- RESULTADO -->
+  <section class="card">
+    <div class="hist-head">
+      <h2>prompt gerado</h2>
+      <button class="btn btn-sm" id="btnCopiar" disabled>copiar</button>
+    </div>
+    <div class="output empty" id="saida">O prompt aparecerá aqui após clicar em “gerar prompt”.</div>
+    <span class="hint" id="tokenCount" hidden></span>
+  </section>
+
+  <!-- IA: PROVEDOR / CHAVE -->
+  <section class="card">
+    <h2>ia — provedor e chave</h2>
+    <div class="grid2">
+      <div class="field">
+        <label for="provider">provedor</label>
+        <select id="provider">
+          <option value="anthropic">Anthropic (Claude)</option>
+          <option value="gemini">Google Gemini</option>
+          <option value="openrouter">OpenRouter</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="model">modelo (opcional)</label>
+        <input type="text" id="model" placeholder="deixe vazio para o padrão">
+        <span class="hint" id="modelHint"></span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="apiKey">chave de api <span class="badge" id="keyBadge" hidden>chave salva ✓</span></label>
+      <input type="text" id="apiKey" placeholder="cole a chave do provedor selecionado" autocomplete="off">
+      <span class="hint">A chave é salva no volume do Docker (sobrevive ao reinício) e nunca volta ao navegador. Deixe o campo vazio para usar a chave já salva.</span>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn" id="btnSalvarChave">salvar chave</button>
+      <button class="btn" id="btnRemoverChave" hidden>remover chave salva</button>
+    </div>
+  </section>
+
+  <!-- AÇÕES DE IA -->
+  <section class="card">
+    <h2>refinar e avaliar (opcional)</h2>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="btnRefinar" disabled>refinar com ia</button>
+      <button class="btn" id="btnAvaliar" disabled>avaliar (crítico)</button>
+    </div>
+    <div class="output empty" id="critica" style="margin-top:16px">A avaliação do subagente crítico aparecerá aqui.</div>
+  </section>
+
+  <!-- HISTÓRICO -->
+  <section class="card">
+    <div class="hist-head">
+      <h2>histórico</h2>
+      <div class="btn-row">
+        <button class="btn btn-sm" id="btnRecarregarHist">recarregar</button>
+        <button class="btn btn-sm" id="btnLimparHist">limpar histórico</button>
+      </div>
+    </div>
+    <div id="historico" class="hist-list">
+      <div class="hist-empty">Nenhum prompt salvo ainda.</div>
+    </div>
+  </section>
+
+  <footer>gerar_prompt · gauntlet loop · execução local via docker · :5002</footer>
+</div>
+
+<div id="toast"></div>
+
+<script type="module" src="app.js"></script>

@@ -1,0 +1,10 @@
+crie um agent que atue como um orquestrador e que para cada necessidade do projeto ele criara um agente que desenvolvera
+e solicitara validaçao para outro agent que somente aprovara a etapa quando estiver imprecionado com a entrega usando o comando /loop.
+
+O projeto que o orquestrador ira desenvolver sera um site local executavel via docker, o site devera gerar prompt para criaçao de projetos usando a tecnica "GAUNTLET LOOP" abaixo um exemplo de um prompt usando essa tecnica:
+"Quero que você construa um jogo de tiro em primeira pessoa no nível dos jogos Call of Duty mais recentes. Ele deve ser absolutamente perfeito, visualmente belíssimo, com cada detalhe feito com qualidade AAA - de texturas à física, a tudo que você possa imaginar.
+Distribua os subagentes e faça com que cada um lide com cada item individualmente para que o jogo seja absolutamente perfeito. Você deve usar o comando /loop em cada item e ter um subagente separado verificando-o visualmente para garantir que pareça AAA. Esse subagente separado deve ser um crítico muito rigoroso e, se não parecer AAA, deve continuar.
+Não pare até que cada subagente esteja completamente impressionado com a qualidade em comparação com o jogo Call of Duty original. Ele deve literalmente compará-los lado a lado às cegas e dizer qual parece melhor. Faça isso em ThreeJS. Use o comando /loop até que esteja absolutamente perfeito. Distribua os subagentes e use o ultracode"
+
+Que no site possibilite o usuario informar as camadas necessarias para o prompt.
+ 

@@ -1,0 +1,17 @@
+{
+  "name": "gerar-prompt",
+  "version": "0.1.0",
+  "description": "Site local que gera prompts no estilo GAUNTLET LOOP, com refino opcional via LLM (Claude, Gemini, OpenRouter).",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

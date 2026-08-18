@@ -1,0 +1,23 @@
+# Dependências
+node_modules/
+
+# Dados de runtime (chaves de API e histórico — nunca versionar)
+data/
+
+# Ferramental/estado local
+.remember/
+.rtk/
+
+# .claude: versiona apenas os agents GAUNTLET (parte do produto); ignora o resto
+.claude/*
+!.claude/agents/
+.claude/agents/*
+!.claude/agents/orquestrador-gauntlet.md
+!.claude/agents/desenvolvedor-gauntlet.md
+!.claude/agents/validador-gauntlet.md
+
+# Diversos
+npm-debug.log*
+*.log
+.DS_Store
+scratchpad/

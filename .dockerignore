@@ -1,0 +1,13 @@
+node_modules
+npm-debug.log
+.git
+.gitignore
+.remember
+.rtk
+.claude
+Dockerfile
+docker-compose.yml
+*.md
+projeto.txt
+scratchpad
+data

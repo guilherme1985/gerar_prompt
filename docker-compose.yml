@@ -1,0 +1,15 @@
+services:
+  web:
+    build: .
+    container_name: gerar-prompt
+    ports:
+      - "5002:5002"
+    environment:
+      - PORT=5002
+      - DATA_DIR=/data
+    volumes:
+      - gerar-prompt-data:/data
+    restart: unless-stopped
+
+volumes:
+  gerar-prompt-data:
